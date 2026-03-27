@@ -1,0 +1,1443 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+/* 登录/注册界面样式 */
+.auth-container {
+    max-width: 400px;
+    margin: 100px auto;
+    padding: 30px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+}
+
+.auth-forms {
+    margin-top: 30px;
+}
+
+.form-container h2 {
+    margin-bottom: 20px;
+    color: #4a6fa5;
+}
+
+.form-container input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.form-container button {
+    width: 100%;
+    padding: 12px;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.form-container button:hover {
+    background-color: #3a5a85;
+}
+
+.form-container p {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.form-container a {
+    color: #4a6fa5;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.form-container a:hover {
+    text-decoration: underline;
+}
+
+/* 用户信息区域 */
+.user-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+}
+
+#current-user {
+    font-weight: bold;
+}
+
+#logout-btn {
+    padding: 8px 16px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: background-color 0.3s ease;
+}
+
+#logout-btn:hover {
+    background-color: #d32f2f;
+}
+
+#exit-challenge {
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #ff9800;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 120px;
+}
+
+#exit-challenge:hover {
+    background-color: #f57c00;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+#exit-challenge:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.game-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #4a6fa5;
+}
+
+.characters-section {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.characters-section h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.characters-container {
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    position: relative;
+    padding: 20px;
+}
+
+.characters-scroll {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: rgba(74, 111, 165, 0.8);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.scroll-btn:hover {
+    background-color: rgba(74, 111, 165, 1);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-btn.left {
+    left: 10px;
+}
+
+.scroll-btn.right {
+    right: 10px;
+}
+
+.character-card {
+    width: 120px;
+    height: 160px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: grab;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.character-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.character-card:active {
+    cursor: grabbing;
+}
+
+.character-card .name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.character-card .level {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.character-card .stats {
+    font-size: 10px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.upgrade-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    margin-top: auto;
+}
+
+.upgrade-btn, .upgrade-multi-btn {
+    padding: 4px 8px;
+    font-size: 10px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.upgrade-btn {
+    background-color: #4CAF50;
+    color: white;
+}
+
+.upgrade-multi-btn {
+    background-color: #2196F3;
+    color: white;
+}
+
+.upgrade-btn:hover {
+    background-color: #45a049;
+}
+
+.upgrade-multi-btn:hover {
+    background-color: #0b7dda;
+}
+
+.teams-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    margin-bottom: 40px;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 10px;
+}
+
+.team-section {
+    flex: 1;
+    min-width: 450px;
+    margin: 0 20px;
+}
+
+.challenge-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 0 20px;
+    flex-shrink: 0;
+    width: 120px;
+}
+
+/* 按钮样式 */
+#dpt-test-button, #activity-button, #dungeon-button, #capture-button {
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 120px;
+}
+
+#dpt-test-button:hover, #activity-button:hover, #dungeon-button:hover, #capture-button:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.15);
+}
+
+#dpt-test-button:active, #activity-button:active, #dungeon-button:active, #capture-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 捕获按钮特殊样式 */
+#capture-button {
+    background-color: #ff9800;
+}
+
+#capture-button:hover {
+    background-color: #f57c00;
+}
+
+/* 回合数信息样式 */
+#round-info {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+    color: #4a6fa5;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #555;
+}
+
+.cell.drag-over {
+    background-color: #e3f2fd;
+    border-color: #2196f3;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 10px;
+    width: 450px;
+    height: 450px;
+    margin: 0 auto;
+    background-color: #e0e0e0;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #fff;
+    border-radius: 8px;
+    border: 2px solid #ddd;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.position-number {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #999;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.cell.occupied .position-number {
+    display: none;
+}
+
+.cell:hover {
+    border-color: #4a6fa5;
+    transform: scale(1.02);
+}
+
+.cell.occupied {
+    cursor: default;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    background-color: #f9f9f9;
+    border-radius: 6px;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.card .name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    text-align: center;
+    font-size: 14px;
+    position: relative;
+    top: -10px;
+}
+
+/* Buff状态图样式 */
+.buff-status {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    position: relative;
+    top: -5px;
+}
+
+.buff-icon {
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border: 1px solid #4a6fa5;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 2px;
+}
+
+.buff-icon.final-damage-boost::before {
+    content: "👊";
+    font-size: 12px;
+}
+
+.card .level {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.card .stats {
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.health-bar-container {
+    width: 100%;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 10px;
+}
+
+.health-bar {
+    height: 100%;
+    background-color: #4caf50;
+    transition: width 0.3s ease;
+}
+
+.health-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.origin-bar-container {
+    width: 100%;
+    height: 15px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    margin-top: 5px;
+}
+
+.origin-bar {
+    height: 100%;
+    background-color: #ff9800;
+    transition: width 0.3s ease;
+}
+
+.origin-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 10px;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.action-section {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#start-battle,
+#export-log {
+    padding: 12px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin: 0 10px;
+}
+
+#start-battle:hover,
+#export-log:hover {
+    background-color: #3a5a85;
+}
+
+#battle-log {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    max-height: 200px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.battle-message {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-left: 3px solid #4a6fa5;
+    background-color: #f0f4f8;
+    border-radius: 0 4px 4px 0;
+}
+
+.battle-message.player {
+    border-left-color: #4caf50;
+    background-color: #f0f8f0;
+}
+
+.battle-message.enemy {
+    border-left-color: #f44336;
+    background-color: #f8f0f0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .grid {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .card .name {
+        font-size: 12px;
+    }
+    
+    .card .level,
+    .card .stats {
+        font-size: 10px;
+    }
+}
+
+/* 弹窗样式 */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+/* 关闭按钮样式 */
+.close-button {
+    width: 30px;
+    height: 30px;
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.close-button:hover {
+    background-color: #d32f2f;
+    transform: scale(1.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* 当弹窗打开时，阻止背景滚动 */
+.modal-open {
+    overflow: hidden;
+    height: 100%;
+}
+
+.modal-content {
+    background-color: #fff;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    min-width: 400px;
+}
+
+.modal-content h3 {
+    margin-bottom: 20px;
+    color: #4a6fa5;
+    font-size: 20px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.modal-buttons button {
+    flex: 0 0 auto;
+    min-width: 100px;
+    padding: 12px 24px;
+    box-sizing: border-box;
+}
+
+/* 捕获弹窗按钮容器样式 */
+.capture-buttons {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.capture-buttons button {
+    flex: none;
+    min-width: 100px;
+    padding: 12px 16px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.capture-buttons button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+.capture-buttons button:hover::before {
+    left: 100%;
+}
+
+.capture-buttons button:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+.capture-buttons button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+@media (max-width: 900px) {
+    .modal-buttons button {
+        flex: 0 0 auto;
+        min-width: 80px;
+        padding: 10px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-buttons button {
+        flex: 0 0 auto;
+        min-width: 70px;
+        padding: 8px 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-buttons button {
+        flex: 0 0 auto;
+        min-width: 60px;
+        padding: 6px 12px;
+    }
+}
+
+#capture-xinke {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-xinke::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-xinke:hover::before {
+    left: 100%;
+}
+
+#capture-xinke:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-xinke:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 小印按钮样式 */
+#capture-xiaoyin {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-xiaoyin::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-xiaoyin:hover::before {
+    left: 100%;
+}
+
+#capture-xiaoyin:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-xiaoyin:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 多丽按钮样式 */
+#capture-duoli {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-duoli::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-duoli:hover::before {
+    left: 100%;
+}
+
+#capture-duoli:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-duoli:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 小克按钮样式 */
+#capture-xiaoke {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-xiaoke::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-xiaoke:hover::before {
+    left: 100%;
+}
+
+#capture-xiaoke:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-xiaoke:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 阿拉熊按钮样式 */
+#capture-alaxiong {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-alaxiong::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-alaxiong:hover::before {
+    left: 100%;
+}
+
+#capture-alaxiong:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-alaxiong:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 洛尔按钮样式 */
+#capture-luoer {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-luoer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-luoer:hover::before {
+    left: 100%;
+}
+
+#capture-luoer:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-luoer:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 蓝甲按钮样式 */
+#capture-lanjia {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-lanjia::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-lanjia:hover::before {
+    left: 100%;
+}
+
+#capture-lanjia:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-lanjia:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 天元按钮样式 */
+#capture-tianyuan {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-tianyuan::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-tianyuan:hover::before {
+    left: 100%;
+}
+
+#capture-tianyuan:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-tianyuan:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 小辣椒按钮样式 */
+#capture-xiaolajiao {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-xiaolajiao::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-xiaolajiao:hover::before {
+    left: 100%;
+}
+
+#capture-xiaolajiao:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-xiaolajiao:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 莱斯按钮样式 */
+#capture-laishi {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-laishi::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-laishi:hover::before {
+    left: 100%;
+}
+
+#capture-laishi:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-laishi:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 怯怯按钮样式 */
+#capture-qieqie {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#capture-qieqie::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#capture-qieqie:hover::before {
+    left: 100%;
+}
+
+#capture-qieqie:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#capture-qieqie:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+#capture-xinke:hover,
+#dungeon-wild:hover,
+#dungeon-wild-10:hover,
+#dungeon-wild-20:hover,
+#dungeon-wild-30:hover,
+#dungeon-wild-40:hover,
+#dungeon-wild-50:hover,
+#dungeon-wild-60:hover,
+#dungeon-wild-70:hover,
+#dungeon-wild-80:hover,
+#dungeon-wild-90:hover,
+#dungeon-wild-100:hover {
+    background-color: #3a5a85;
+}
+
+#dungeon-wild,
+#dungeon-wild-10,
+#dungeon-wild-20,
+#dungeon-wild-30,
+#dungeon-wild-40,
+#dungeon-wild-50,
+#dungeon-wild-60,
+#dungeon-wild-70,
+#dungeon-wild-80,
+#dungeon-wild-90,
+#dungeon-wild-100 {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(74, 111, 165, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+#dungeon-wild::before,
+#dungeon-wild-10::before,
+#dungeon-wild-20::before,
+#dungeon-wild-30::before,
+#dungeon-wild-40::before,
+#dungeon-wild-50::before,
+#dungeon-wild-60::before,
+#dungeon-wild-70::before,
+#dungeon-wild-80::before,
+#dungeon-wild-90::before,
+#dungeon-wild-100::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#dungeon-wild:hover::before,
+#dungeon-wild-10:hover::before,
+#dungeon-wild-20:hover::before,
+#dungeon-wild-30:hover::before,
+#dungeon-wild-40:hover::before,
+#dungeon-wild-50:hover::before,
+#dungeon-wild-60:hover::before,
+#dungeon-wild-70:hover::before,
+#dungeon-wild-80:hover::before,
+#dungeon-wild-90:hover::before,
+#dungeon-wild-100:hover::before {
+    left: 100%;
+}
+
+#dungeon-wild:hover,
+#dungeon-wild-10:hover,
+#dungeon-wild-20:hover,
+#dungeon-wild-30:hover,
+#dungeon-wild-40:hover,
+#dungeon-wild-50:hover,
+#dungeon-wild-60:hover,
+#dungeon-wild-70:hover,
+#dungeon-wild-80:hover,
+#dungeon-wild-90:hover,
+#dungeon-wild-100:hover {
+    background-color: #3a5a85;
+    box-shadow: 0 6px 10px rgba(74, 111, 165, 0.4);
+    transform: translateY(-2px);
+}
+
+#dungeon-wild:active,
+#dungeon-wild-10:active,
+#dungeon-wild-20:active,
+#dungeon-wild-30:active,
+#dungeon-wild-40:active,
+#dungeon-wild-50:active,
+#dungeon-wild-60:active,
+#dungeon-wild-70:active,
+#dungeon-wild-80:active,
+#dungeon-wild-90:active,
+#dungeon-wild-100:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(74, 111, 165, 0.3);
+}
+
+/* 图鉴相关样式 */
+#collection-button {
+    padding: 15px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    background-color: #4a6fa5;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 120px;
+}
+
+#collection-button:hover {
+    background-color: #3a5a85;
+}
+
+#collection-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.collection-progress {
+    margin: 20px 0;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 20px;
+    background-color: #e0e0e0;
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: #4caf50;
+    transition: width 0.3s ease;
+}
+
+.progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+    text-shadow: 1px 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.collection-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.collection-card {
+    width: 150px;
+    height: 200px;
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.collection-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.collection-card .name {
+    font-weight: bold;
+    margin-bottom: 10px;
+    text-align: center;
+    font-size: 16px;
+}
+
+.collection-card .level {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.collection-card .stats {
+    font-size: 12px;
+    text-align: center;
+}
+
+.collection-card.unlocked {
+    border: 2px solid #4caf50;
+}
+
+.collection-card.locked {
+    opacity: 0.6;
+    border: 2px dashed #999;
+}
+
+.character-detail-content {
+    text-align: left;
+    padding: 20px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.character-detail-content h4 {
+    margin-top: 15px;
+    margin-bottom: 10px;
+    color: #4a6fa5;
+}
+
+.character-detail-content p {
+    margin-bottom: 5px;
+}
+
+.character-detail-content .skill {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f0f4f8;
+    border-radius: 5px;
+}

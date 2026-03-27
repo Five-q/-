@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡牌游戏</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 登录/注册界面 -->
+    <div id="auth-container" class="auth-container">
+        <h1>卡牌游戏</h1>
+        <div class="auth-forms">
+            <div class="form-container" id="login-form">
+                <h2>登录</h2>
+                <input type="text" id="login-username" placeholder="用户名" required>
+                <input type="password" id="login-password" placeholder="密码" required>
+                <button id="login-btn">登录</button>
+                <p>还没有账号？<a href="#" id="switch-to-register">注册</a></p>
+            </div>
+            <div class="form-container" id="register-form" style="display: none;">
+                <h2>注册</h2>
+                <input type="text" id="register-username" placeholder="用户名" required>
+                <input type="password" id="register-password" placeholder="密码" required>
+                <button id="register-btn">注册</button>
+                <p>已有账号？<a href="#" id="switch-to-login">登录</a></p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 游戏界面 -->
+    <div class="game-container" id="game-container" style="display: none;">
+        <div class="user-info">
+            <span id="current-user">用户: 未登录</span>
+            <span id="user-gold">金币: 0</span>
+            <button id="logout-btn">退出登录</button>
+        </div>
+        <h1>回合制自动对战卡牌游戏</h1>
+        
+        <!-- 回合数显示 -->
+        <div id="round-info" style="display: none; text-align: center; margin-bottom: 20px;">
+            当前回合: <span id="current-round">1</span>
+        </div>
+        
+        <div class="teams-container">
+            <!-- 图鉴按钮 -->
+            <div class="challenge-section">
+                <button id="collection-button">图鉴</button>
+            </div>
+            
+            <!-- 玩家阵容 -->
+            <div class="team-section">
+                <h2>玩家阵容</h2>
+                <div class="grid" id="player-grid">
+                    <!-- 九宫格站位将通过 JavaScript 生成 -->
+                </div>
+            </div>
+            
+            <!-- 敌人阵容 -->
+            <div class="team-section">
+                <h2>敌方阵容</h2>
+                <div class="grid" id="enemy-grid">
+                    <!-- 九宫格站位将通过 JavaScript 生成 -->
+                </div>
+            </div>
+            
+            <!-- 挑战按钮 -->
+            <div class="challenge-section">
+                <button id="dpt-test-button">DPT</button>
+                <button id="activity-button">活动</button>
+                <button id="dungeon-button">副本</button>
+                <button id="capture-button">捕获</button>
+                <button id="exit-challenge" style="display: none; background-color: #ff9800;">退出挑战</button>
+            </div>
+        </div>
+        
+        <!-- 角色区域 -->
+        <div class="characters-section">
+            <h2>角色库</h2>
+            <div class="characters-container" id="characters-container">
+                <!-- 角色卡牌将通过 JavaScript 生成 -->
+            </div>
+        </div>
+        
+        <!-- 操作区域 -->
+        <div class="action-section">
+            <button id="start-battle">开始战斗</button>
+            <button id="export-log">导出战斗日志</button>
+            <div id="battle-log"></div>
+        </div>
+    </div>
+    <script src="characters.js"></script>
+    <script src="script.js"></script>
+    
+    <!-- 图鉴弹窗 -->
+    <div id="collection-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="min-width: 800px; max-width: 90%; max-height: 90vh; overflow-y: auto;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>角色图鉴</h3>
+                <button class="close-button" onclick="document.getElementById('collection-modal').style.display = 'none'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div style="margin-bottom: 20px;">
+                <input type="text" id="collection-search" placeholder="搜索角色名称..." style="width: 100%; padding: 10px; font-size: 16px; border: 2px solid #4a6fa5; border-radius: 5px; box-sizing: border-box;">
+            </div>
+            <div class="collection-progress">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="collection-progress-bar"></div>
+                    <div class="progress-text" id="collection-progress-text">0/0</div>
+                </div>
+            </div>
+            <div class="collection-cards" id="collection-cards"></div>
+            <button id="close-collection" style="margin-top: 20px; padding: 10px 20px; background-color: #4a6fa5; color: white; border: none; border-radius: 5px; cursor: pointer;">关闭</button>
+        </div>
+    </div>
+    
+    <!-- 角色详情弹窗 -->
+    <div id="character-detail-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="min-width: 600px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 id="character-detail-name">角色详情</h3>
+                <button class="close-button" onclick="document.getElementById('character-detail-modal').style.display = 'none';">&times;</button>
+            </div>
+            <div class="character-detail-content" id="character-detail-content"></div>
+            <button id="close-character-detail" style="margin-top: 20px; padding: 10px 20px; background-color: #4a6fa5; color: white; border: none; border-radius: 5px; cursor: pointer;">关闭</button>
+        </div>
+    </div>
+    
+    <!-- 副本弹窗 -->
+    <div id="dungeon-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>选择副本</h3>
+                <button class="close-button" onclick="document.getElementById('dungeon-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div class="modal-buttons" style="flex-direction: column; gap: 10px;">
+                <button id="dungeon-wild">野怪（Lv 1）</button>
+                <button id="dungeon-wild-10">野怪（Lv 10）</button>
+                <button id="dungeon-wild-20">野怪（Lv 20）</button>
+                <button id="dungeon-wild-30">野怪（Lv 30）</button>
+                <button id="dungeon-wild-40">野怪（Lv 40）</button>
+                <button id="dungeon-wild-50">野怪（Lv 50）</button>
+                <button id="dungeon-wild-60">野怪（Lv 60）</button>
+                <button id="dungeon-wild-70">野怪（Lv 70）</button>
+                <button id="dungeon-wild-80">野怪（Lv 80）</button>
+                <button id="dungeon-wild-90">野怪（Lv 90）</button>
+                <button id="dungeon-wild-100">野怪（Lv 100）</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 100级野怪挑战模式选择弹窗 -->
+    <div id="wild100-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>选择挑战模式</h3>
+                <button class="close-button" onclick="document.getElementById('wild100-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div class="modal-buttons" style="flex-direction: column; gap: 15px;">
+                <button id="wild100-normal" style="padding: 15px; font-size: 16px; background-color: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">普通挑战（奖励400金币）</button>
+                <button id="wild100-hard" style="padding: 15px; font-size: 16px; background-color: #f44336; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">强化挑战（奖励1000金币）</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 捕获弹窗 -->
+    <div id="capture-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>选择捕获目标</h3>
+                <button class="close-button" onclick="document.getElementById('capture-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div class="modal-buttons capture-buttons">
+                <button id="capture-xiaoyin">小印</button>
+                <button id="capture-duoli">多丽</button>
+                <button id="capture-xiaoke">小克</button>
+                <button id="capture-alaxiong">阿拉熊</button>
+                <button id="capture-luoer">洛尔</button>
+                <button id="capture-lanjia">蓝甲</button>
+                <button id="capture-tianyuan">天元</button>
+                <button id="capture-xiaolajiao">小辣椒</button>
+                <button id="capture-laishi">莱斯</button>
+                <button id="capture-qieqie">怯怯</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 活动弹窗 -->
+    <div id="activity-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>活动中心</h3>
+                <button class="close-button" onclick="document.getElementById('activity-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div class="modal-buttons" style="flex-direction: column; gap: 15px;">
+                <button id="activity-miracle-light" style="padding: 15px; font-size: 16px; background-color: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">奇迹之光</button>
+                <button id="activity-ghost-battle" style="padding: 15px; font-size: 16px; background-color: #9C27B0; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">幽冥之战</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 奇迹之光选择界面弹窗 -->
+    <div id="miracle-light-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>奇迹之光</h3>
+                <button class="close-button" onclick="document.getElementById('miracle-light-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div class="modal-buttons" style="flex-direction: column; gap: 15px;">
+                <button id="miracle-water" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #2196F3; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">水为之</button>
+                <button id="miracle-button-2" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #f44336; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">按钮2</button>
+                <button id="miracle-button-3" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #4CAF50; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">按钮3</button>
+                <button id="miracle-button-4" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #FF9800; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">按钮4</button>
+                <button id="miracle-button-5" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #9C27B0; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">按钮5</button>
+                <button id="miracle-button-6" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #607D8B; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">按钮6</button>
+                <button id="miracle-button-7" style="padding: 15px; font-size: 18px; font-weight: bold; background-color: #795548; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">按钮7</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 水为之详情弹窗 -->
+    <div id="water-modal" class="modal" style="display: none;">
+        <div class="modal-content" style="min-width: 800px; max-width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>水为之</h3>
+                <button class="close-button" onclick="document.getElementById('water-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div style="display: flex; gap: 20px;">
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                    <img src="pictures/水印.png" alt="水印" style="max-width: 40%; height: auto; margin-bottom: 20px;">
+                    <div style="margin-bottom: 20px; text-align: center; padding: 15px; background-color: #f5f5f5; border-radius: 8px; width: 80%;">
+                        <p style="margin: 0;">规则：挑战蟹小甲（50级），每次挑战后掉落10~20个挑战之证，集齐100个挑战之证，可以兑换角色：水印</p>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <button id="watermark-button" style="padding: 10px 20px; font-size: 16px; background-color: #2196F3; color: white; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s;">挑战</button>
+                        <button id="exchange-button" style="padding: 10px 20px; font-size: 16px; background-color: #ff9800; color: white; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s;">兑换</button>
+                    </div>
+                </div>
+                <div style="width: 2px; background-color: #ccc;"></div>
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center;">
+                    <img src="pictures/水为之.png" alt="水为之" style="max-width: 100%; height: auto; margin-bottom: 20px;">
+                    <div style="margin-bottom: 20px; text-align: center; padding: 15px; background-color: #f5f5f5; border-radius: 8px; width: 80%;">
+                        <p style="margin: 0;">挑战规则：同时挑战蟹横横、八达龟、水为之（水为之的秒杀概率提升至80%），挑战胜利后，获得进化资格（tips:进化需要角色前置满级）</p>
+                    </div>
+                    <button id="water-character-button" style="padding: 10px 20px; font-size: 16px; background-color: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; transition: background-color 0.3s;">挑战</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 幽冥之战弹窗 -->
+    <div id="ghost-battle-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>幽冥之战</h3>
+                <button class="close-button" onclick="document.getElementById('ghost-battle-modal').style.display = 'none'; document.getElementById('activity-button').style.display = 'block'; document.body.classList.remove('modal-open');">&times;</button>
+            </div>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="pictures/幽冥之战.jpg" alt="幽冥之战" style="max-width: 100%; height: auto; border-radius: 8px;">
+            </div>
+            <div style="margin-bottom: 20px; text-align: center; padding: 15px; background-color: #f5f5f5; border-radius: 8px;">
+                <p style="margin: 0;">规则：挑战幽冥领主，获得幽冥之证，兑换稀有角色</p>
+            </div>
+            <div class="modal-buttons" style="flex-direction: column; gap: 15px;">
+                <button id="ghost-lord-button" style="padding: 15px; font-size: 16px; background-color: #9C27B0; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">挑战幽冥领主</button>
+                <button id="ghost-exchange-button" style="padding: 15px; font-size: 16px; background-color: #ff9800; color: white; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.3s;">兑换奖励</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
